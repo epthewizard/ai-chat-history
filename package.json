@@ -1,0 +1,199 @@
+{
+  "name": "ai-chat-history",
+  "displayName": "AI Chat History",
+  "description": "Browse, search, copy and export local Copilot, Codex, and Claude Code chat history.",
+  "version": "1.2.0",
+  "publisher": "epthewizard",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/epthewizard/copilot-chat-history-search"
+  },
+  "bugs": {
+    "url": "https://github.com/epthewizard/copilot-chat-history-search/issues"
+  },
+  "homepage": "https://github.com/epthewizard/copilot-chat-history-search#readme",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "copilot",
+    "chat",
+    "history",
+    "search",
+    "ai",
+    "github copilot",
+    "chat history",
+    "conversation history",
+    "claude",
+    "codex"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilotChatHistory.search",
+        "title": "AI Chat History: Search",
+        "icon": "$(search)"
+      },
+      {
+        "command": "copilotChatHistory.refresh",
+        "title": "AI Chat History: Refresh Index",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "copilotChatHistory.selectSource",
+        "title": "AI Chat History: Select Source",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "copilotChatHistory.openChat",
+        "title": "Open Chat Session"
+      },
+      {
+        "command": "copilotChatHistory.openSession",
+        "title": "Open Chat Session in Viewer"
+      },
+      {
+        "command": "copilotChatHistory.exportSession",
+        "title": "Export Session to Markdown",
+        "icon": {
+          "light": "media/export.svg",
+          "dark": "media/export.svg"
+        }
+      },
+      {
+        "command": "copilotChatHistory.copySession",
+        "title": "Copy Session to Clipboard",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "copilotChatHistory.exportAll",
+        "title": "AI Chat History: Export All Sessions",
+        "icon": "$(file-zip)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "copilot-chat-history",
+          "title": "AI Chat History",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "copilot-chat-history": [
+        {
+          "id": "copilotChatHistory.searchView",
+          "name": "Search",
+          "type": "webview"
+        },
+        {
+          "id": "copilotChatHistory.historyView",
+          "name": "Recent Chats"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "copilotChatHistory.search",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "copilotChatHistory.refresh",
+          "when": "view == copilotChatHistory.historyView",
+          "group": "navigation"
+        },
+        {
+          "command": "copilotChatHistory.exportAll",
+          "when": "view == copilotChatHistory.historyView",
+          "group": "navigation"
+        },
+        {
+          "command": "copilotChatHistory.selectSource",
+          "when": "view == copilotChatHistory.historyView || view == copilotChatHistory.searchView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "copilotChatHistory.exportSession",
+          "when": "view == copilotChatHistory.historyView && viewItem == chatSession",
+          "group": "inline"
+        },
+        {
+          "command": "copilotChatHistory.copySession",
+          "when": "view == copilotChatHistory.historyView && viewItem == chatSession",
+          "group": "inline"
+        },
+        {
+          "command": "copilotChatHistory.copySession",
+          "when": "view == copilotChatHistory.historyView && viewItem == chatSession",
+          "group": "1_export@1"
+        },
+        {
+          "command": "copilotChatHistory.exportSession",
+          "when": "view == copilotChatHistory.historyView && viewItem == chatSession",
+          "group": "1_export@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Chat History",
+      "properties": {
+        "copilotChatHistory.storagePath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to VS Code User storage folder. Leave empty to use platform default:\n• macOS: ~/Library/Application Support/Code/User\n• Windows: %APPDATA%\\Code\\User\n• Linux: ~/.config/Code/User"
+        },
+        "copilotChatHistory.maxResults": {
+          "type": "number",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 1000,
+          "description": "Maximum number of search results to display"
+        },
+        "copilotChatHistory.fuzzyThreshold": {
+          "type": "number",
+          "default": 0.4,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Fuzzy search threshold (0 = exact match, 1 = match anything)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run esbuild-base -- --production",
+    "compile": "npm run esbuild-base",
+    "esbuild-base": "node esbuild.js",
+    "watch": "tsc -watch -p ./",
+    "package": "node node_modules/@vscode/vsce/vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.27.3",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "fuse.js": "^7.0.0"
+  }
+}

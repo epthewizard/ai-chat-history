@@ -1,0 +1,17 @@
+.vscode/**
+node_modules/**
+src/**
+*.ts
+*.vsix
+.gitignore
+.serena/**
+.codegraph/**
+.codex/**
+.cursor/**
+DEVELOPMENT.md
+PUBLISHING.md
+esbuild.js
+tsconfig.json
+*.map
+out/**/*.map
+ai-chat-history*
